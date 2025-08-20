@@ -1,6 +1,6 @@
 package com.daniel.social_media.dto;
 
-public record CommentResponse(
+public record CommentCreateResponseDTO(
         Long id,
         String contents
 ) {}
