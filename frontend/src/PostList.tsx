@@ -23,6 +23,15 @@ function PostList() {
 
     return data.map((post: any, index: number) => {
         return (
+            <PostCard post={post} key={index}/>
+
+        )
+    });
+}
+
+function PostCard(props) {
+    
+    return (
             <Card key={index} style={{ width: '18rem' }}>
                 <Card.Body>
                     <Card.Title>{post.title}</Card.Title>
@@ -30,8 +39,7 @@ function PostList() {
                     <CommentList postId={post.id} />
                 </Card.Body>
             </Card>
-        )
-    });
+    )
 }
 
 export default PostList

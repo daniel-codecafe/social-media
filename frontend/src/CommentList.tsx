@@ -11,14 +11,21 @@ const getComments = async (postId: number) => {
     return response.json();
 }
 
-function CommentList({ postId }: { postId: number }) {
+interface CommentListProps {
+    postId: number
+}
+
+// function CommentList({postId}: CommentListProps) {
+function CommentList(props: CommentListProps) {
+    const {postId } = props;
+
     const { data, isPending, isError } = useQuery({
         queryFn: () => getComments(postId),
         queryKey: ["comments", postId]
     })
 
     if (isPending) { return; }
-    if (isError) { return; }
+    if (isError) { return "error fetching comments"; }
 
     return data.map((comment: any, index: number) => {
         return (
